@@ -8,7 +8,7 @@ import cors from "cors";
 
 dotenv.config();
 
-const BACKEND_URL = "http://127.0.0.1:5000";
+const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:5000";
 const PORT = process.env.PORT || 5001;
 
 const app = createMcpExpressApp({
@@ -95,7 +95,7 @@ app.all("/mcp", async (req, res) => {
     try {
         const authorization = req.headers.authorization;
         console.log("Authorization received:", !!authorization);
-console.log("Bearer format valid:", authorization?.startsWith("Bearer "));
+        console.log("Bearer format valid:", authorization?.startsWith("Bearer "));
 
         const server = new McpServer({
             name: "twiggy-genie",
