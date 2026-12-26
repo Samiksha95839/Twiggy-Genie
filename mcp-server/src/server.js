@@ -10,9 +10,9 @@ dotenv.config();
 
 const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:5000";
 const PORT = process.env.PORT || 5001;
-
 const app = createMcpExpressApp({
-    host: "127.0.0.1",
+    host: "0.0.0.0",
+    allowedHosts: ["twiggy-genie-bwmp.onrender.com"],
     allowedOrigins: ["127.0.0.1", "localhost"]
 });
 
