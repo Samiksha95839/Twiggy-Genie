@@ -10,10 +10,22 @@ dotenv.config();
 
 const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:5000";
 const PORT = process.env.PORT || 5001;
+const vercelHosts = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+].filter(Boolean);
+
+const allowedHosts = [
+    ...vercelHosts,
+    "twiggy-genie-bwmp.onrender.com",
+    "localhost",
+    "127.0.0.1"
+];
+
 const app = createMcpExpressApp({
     host: "0.0.0.0",
-    allowedHosts: ["twiggy-genie-bwmp.onrender.com"],
-    allowedOrigins: ["127.0.0.1", "localhost"]
+    allowedHosts,
+    allowedOrigins: allowedHosts
 });
 
 app.use(cors({
