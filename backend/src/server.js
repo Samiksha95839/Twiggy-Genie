@@ -9,6 +9,7 @@ import restaurantRoutes from "./routes/restaurantRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import evalRoutes from "./routes/evalRoutes.js";
+import { startOrderSimulator } from "./services/orderSimulator.js";
 
 dotenv.config();
 
@@ -38,6 +39,7 @@ const startServer = async () => {
 
     app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
+        startOrderSimulator();
     });
 };
 
