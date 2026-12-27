@@ -143,22 +143,23 @@ export const previewOrder = async (req, res) => {
 
         // Store preview confirmation temporarily in the database.
         await Order.findOneAndUpdate(
-            {
-                user_id: req.user._id,
-                status: "PENDING_CONFIRMATION"
-            },
-            {
-                $set: {
-                    restaurant_id: restaurant.id,
-                    restaurant_name: restaurant.name,
-                    items: cart.items,
-                    total_amount: totalAmount,
-                    delivery_address: req.user.address || "",
-                    confirmation_id: confirmationId
-                }
-            },
-            { upsert: true, new: true }
-        );
+    {
+        user_id: req.user._id,
+        status: "PENDING_CONFIRMATION"
+    },
+    {
+        $set: {
+            restaurant_id: restaurant.id,
+            restaurant_name: restaurant.name,
+            items: cart.items,
+            total_amount: totalAmount,
+            delivery_address: req.user.address || "",
+            confirmation_id: confirmationId,
+            confirmation_expires_at: new Date(Date.now() + 10 * 60 * 1000)
+        }
+    },
+    { upsert: true, new: true }
+);
 
         return res.status(200).json({
             success: true,
@@ -192,11 +193,12 @@ export const placeOrder = async (req, res) => {
             });
         }
 
-        const pendingOrder = await Order.findOne({
-            user_id: req.user._id,
-            confirmation_id,
-            status: "PENDING_CONFIRMATION"
-        });
+const pendingOrder = await Order.findOne({
+    user_id: req.user._id,
+    confirmation_id,
+    status: "PENDING_CONFIRMATION",
+    confirmation_expires_at: { $gt: new Date() }
+});
 
         if (!pendingOrder) {
             return res.status(400).json({
@@ -225,8 +227,9 @@ export const placeOrder = async (req, res) => {
             }
         }
 
-        pendingOrder.status = "PLACED";
-        pendingOrder.confirmation_id = null;
+    pendingOrder.status = "PLACED";
+    pendingOrder.confirmation_id = null;
+    pendingOrder.confirmation_expires_at = null;
 
         await pendingOrder.save();
 

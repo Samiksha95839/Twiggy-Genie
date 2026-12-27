@@ -6,62 +6,65 @@ import User from "../models/User.js";
 export const createEvalToken = async (req, res) => {
     try {
         const {
-            name = "Evaluation User",
-            email,
-            password,
-            city,
-            diet = "no_preference",
+            diet = "veg",
             allergens = [],
-            budget = 500,
-            address = ""
+            city,
+            budget = 500
         } = req.body;
 
-        if (!email || !city) {
+        // Validate challenge input
+        if (!city || typeof city !== "string" || !city.trim()) {
             return res.status(400).json({
-                success: false,
-                message: "Email and city are required."
-            });
-        }
-
-        if (!Array.isArray(allergens) ||
-            !Number.isFinite(budget) || budget < 0) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid allergens or budget."
+                message: "City is required."
             });
         }
 
         const allowedDiets = [
-            "veg", "nonveg", "vegan", "jain", "no_preference"
+            "veg",
+            "jain",
+            "eggetarian",
+            "nonveg"
         ];
 
         if (!allowedDiets.includes(diet)) {
             return res.status(400).json({
-                success: false,
                 message: "Invalid diet preference."
             });
         }
 
-        const existingUser = await User.findOne({ email });
-
-        if (existingUser) {
-            return res.status(409).json({
-                success: false,
-                message: "Email already exists. Use a fresh email."
+        if (
+            !Array.isArray(allergens) ||
+            !allergens.every(item => typeof item === "string") ||
+            !Number.isFinite(budget) ||
+            budget < 0
+        ) {
+            return res.status(400).json({
+                message: "Invalid allergens or budget."
             });
         }
 
-        const temporaryPassword =
-            password || `${jwt.sign({ email }, process.env.JWT_SECRET).slice(0, 20)}Aa1!`;
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is not configured.");
+        }
 
-        const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
+        // Generate a unique email for every evaluation user
+        const email = `eval_${Date.now()}_${Math.random()
+            .toString(36)
+            .slice(2, 8)}@twiggy.local`;
+
+        const temporaryPassword =
+            `${jwt.sign({ email }, process.env.JWT_SECRET).slice(0, 20)}Aa1!`;
+
+        const hashedPassword = await bcrypt.hash(
+            temporaryPassword,
+            10
+        );
 
         const user = await User.create({
-            name,
+            name: "Evaluation User",
             email,
             password: hashedPassword,
-            city,
-            address,
+            city: city.trim(),
             diet,
             allergens,
             budget
@@ -73,27 +76,13 @@ export const createEvalToken = async (req, res) => {
             { expiresIn: "7d" }
         );
 
-        return res.status(201).json({
-            success: true,
-            message: "Evaluation user created successfully.",
-            token,
-            user: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-                city: user.city,
-                diet: user.diet,
-                allergens: user.allergens,
-                budget: user.budget
-            }
-        });
+        return res.status(201).json({ token });
 
     } catch (error) {
-        console.error("Eval Token Error:", error);
+        console.error("Eval Token Error:", error.message);
+
         return res.status(500).json({
-            success: false,
             message: "Unable to create evaluation token."
         });
     }
 };
-

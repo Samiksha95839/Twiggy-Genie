@@ -31,7 +31,7 @@ const userSchema = new mongoose.Schema(
         },
         diet: {
             type: String,
-            enum: ["veg", "nonveg", "vegan", "jain", "no_preference"],
+            enum: ["veg", "nonveg", "vegan", "jain", "eggetarian", "no_preference"],
             default: "no_preference"
         },
         allergens: {

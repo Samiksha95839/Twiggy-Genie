@@ -576,78 +576,263 @@ const addToCart = async (item) => {
             </>
           )}
 
-          {activeTab === 'Restaurants' && (
-            <div className="restaurant-list">
-              <h2>Restaurants in {user.city}</h2>
+          
+{activeTab === 'Restaurants' && (
+  <div style={{ padding: '10px 4px' }}>
 
-              <button onClick={loadRestaurants} disabled={restaurantsLoading}>
-                {restaurantsLoading ? 'Refreshing...' : 'Refresh restaurants'}
-              </button>
+    {/* Restaurant Heading */}
+    <div style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: '12px',
+      marginBottom: '22px'
+    }}>
+      <div>
+        <h2 style={{ color: '#3478b8', margin: '0 0 5px' }}>
+          Discover Restaurants 🍽️
+        </h2>
+        <p style={{ margin: 0, color: '#7890a5' }}>
+          Explore delicious food in {user.city}
+        </p>
+      </div>
 
-              {restaurantsLoading && <p>Loading restaurants...</p>}
+      <button
+        onClick={loadRestaurants}
+        disabled={restaurantsLoading}
+        style={{
+          background: '#e2f1ff',
+          color: '#3478b8',
+          border: '1px solid #c8e2f8',
+          borderRadius: '12px',
+          padding: '11px 16px',
+          fontWeight: '600'
+        }}
+      >
+        {restaurantsLoading ? 'Refreshing...' : '↻ Refresh'}
+      </button>
+    </div>
 
-              {!restaurantsLoading && restaurants.map((restaurant) => (
-                <div className="cart-item" key={restaurant.id || restaurant._id}>
-                  <div>
-                    <strong>{restaurant.name}</strong>
-                    <p>
-                      {restaurant.cuisine || 'Restaurant'} · ⭐ {restaurant.rating || 'New'}
-                    </p>
-                    <p>{restaurant.is_open === false ? 'Currently closed' : 'Open'}</p>
-                  </div>
+    {/* Restaurant List */}
+    <h3 style={{ color: '#385d7c', marginBottom: '14px' }}>
+      Restaurants for you
+    </h3>
 
-                  <button
-                    onClick={() => loadMenu(restaurant)}
-                    disabled={menuLoading}
-                  >
-                    {selectedRestaurant?.id === restaurant.id && menuLoading
-                      ? 'Loading...'
-                      : 'Explore'}
-                  </button>
-                </div>
-              ))}
+    {restaurantsLoading && <p>Loading restaurants...</p>}
 
-              {!restaurantsLoading && restaurants.length === 0 && (
-                <p>No restaurants found in {user.city}.</p>
-              )}
+    {!restaurantsLoading && restaurants.length === 0 && (
+      <p>No restaurants found in {user.city}.</p>
+    )}
 
-              {selectedRestaurant && (
-                <div style={{ marginTop: '20px' }}>
-                  <h3>{selectedRestaurant.name} - Menu</h3>
+    <div style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))',
+      gap: '16px',
+      marginBottom: '30px'
+    }}>
+      {!restaurantsLoading && restaurants.map((restaurant) => {
+        const isSelected =
+          selectedRestaurant?.id === restaurant.id ||
+          selectedRestaurant?._id === restaurant._id;
 
-                  {menuLoading && <p>Loading menu...</p>}
-
-                  {!menuLoading && menu.length === 0 && (
-                    <p>No dishes found for this restaurant.</p>
-                  )}
-
-                  {!menuLoading && menu.map((dish) => (
-                    <div
-                      key={dish.id || dish._id}
-                      className="cart-item"
-                      style={{ margin: '10px 0', padding: '12px' }}
-                    >
-                      <div>
-                        <strong>{dish.name}</strong>
-                        <p>₹{dish.price}</p>
-                        <small>
-                          {dish.veg_type || 'Food'} · ⭐ {dish.rating ?? 'New'}
-                          {dish.jain_friendly ? ' · Jain-friendly' : ''}
-                        </small>
-                      </div>
-
-                      <button
-                        onClick={() => addToCart(dish)}
-                        disabled={actionLoading || restaurantIsClosed(selectedRestaurant)}
-                      >
-                        {actionLoading ? 'Please wait...' : 'Add to Cart'}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
+        return (
+          <div
+            key={restaurant.id || restaurant._id}
+            style={{
+              background: '#ffffff',
+              border: isSelected
+                ? '2px solid #5b9bd5'
+                : '1px solid #dcecf9',
+              borderRadius: '18px',
+              padding: '17px',
+              boxShadow: '0 6px 18px rgba(72,130,180,0.09)',
+              transition: '0.2s'
+            }}
+          >
+            <div style={{
+              height: '90px',
+              background: 'linear-gradient(135deg, #dcefff, #eff8ff)',
+              borderRadius: '13px',
+              display: 'grid',
+              placeItems: 'center',
+              fontSize: '43px',
+              marginBottom: '13px'
+            }}>
+              🍽️
             </div>
-          )}
+
+            <h3 style={{
+              color: '#315f86',
+              margin: '0 0 7px',
+              fontSize: '17px'
+            }}>
+              {restaurant.name}
+            </h3>
+
+            <p style={{
+              color: '#71869a',
+              fontSize: '13px',
+              margin: '5px 0'
+            }}>
+              {restaurant.cuisine || 'Restaurant'}
+            </p>
+
+            <p style={{
+              color: '#71869a',
+              fontSize: '13px',
+              margin: '5px 0 12px'
+            }}>
+              ⭐ {restaurant.rating || 'New'}
+            </p>
+
+            <span style={{
+              display: 'inline-block',
+              background: restaurant.is_open === false ? '#fff0f0' : '#e8f8ef',
+              color: restaurant.is_open === false ? '#c0394b' : '#278653',
+              borderRadius: '20px',
+              padding: '5px 10px',
+              fontSize: '11px',
+              fontWeight: '600',
+              marginBottom: '13px'
+            }}>
+              {restaurant.is_open === false ? '● Closed' : '● Open'}
+            </span>
+
+            <button
+              onClick={() => loadMenu(restaurant)}
+              disabled={menuLoading || restaurant.is_open === false}
+              style={{
+                width: '100%',
+                padding: '11px',
+                background: isSelected
+                  ? '#3478b8'
+                  : '#e5f2ff',
+                color: isSelected ? '#ffffff' : '#3478b8',
+                border: 'none',
+                borderRadius: '11px',
+                fontWeight: '700',
+                cursor: 'pointer'
+              }}
+            >
+              {isSelected && menuLoading ? 'Loading...' : 'Explore Menu →'}
+            </button>
+          </div>
+        );
+      })}
+    </div>
+
+    {/* Selected Restaurant Menu */}
+    {selectedRestaurant && (
+      <div style={{
+        background: '#edf7ff',
+        borderRadius: '20px',
+        padding: '20px',
+        border: '1px solid #d7eafb'
+      }}>
+        <h2 style={{ color: '#3478b8', marginTop: 0 }}>
+          🍴 {selectedRestaurant.name}
+        </h2>
+
+        <p style={{ color: '#71869a', marginTop: '-8px' }}>
+          Explore our delicious menu
+        </p>
+
+        {menuLoading && <p>Loading menu...</p>}
+
+        {!menuLoading && menu.length === 0 && (
+          <p>No dishes found for this restaurant.</p>
+        )}
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+          gap: '15px'
+        }}>
+          {!menuLoading && menu.map((dish) => (
+            <div
+              key={dish.id || dish._id}
+              style={{
+                background: '#ffffff',
+                padding: '16px',
+                borderRadius: '17px',
+                border: '1px solid #dcecf9',
+                boxShadow: '0 5px 15px rgba(72,130,180,0.08)'
+              }}
+            >
+              <div style={{
+                height: '75px',
+                background: '#eaf5ff',
+                borderRadius: '12px',
+                display: 'grid',
+                placeItems: 'center',
+                fontSize: '38px',
+                marginBottom: '12px'
+              }}>
+                🍲
+              </div>
+
+              <h3 style={{
+                color: '#315f86',
+                fontSize: '16px',
+                margin: '0 0 8px'
+              }}>
+                {dish.name}
+              </h3>
+
+              <p style={{
+                color: '#71869a',
+                fontSize: '12px',
+                margin: '5px 0'
+              }}>
+                {dish.veg_type || 'Food'}
+                {dish.jain_friendly ? ' · Jain-friendly' : ''}
+              </p>
+
+              <p style={{
+                color: '#3478b8',
+                fontWeight: '800',
+                fontSize: '19px',
+                margin: '10px 0'
+              }}>
+                ₹{dish.price}
+              </p>
+
+              <p style={{
+                color: '#71869a',
+                fontSize: '12px',
+                margin: '5px 0 13px'
+              }}>
+                ⭐ {dish.rating ?? 'New'}
+              </p>
+
+              <button
+                onClick={() => addToCart(dish)}
+                disabled={
+                  actionLoading ||
+                  restaurantIsClosed(selectedRestaurant)
+                }
+                style={{
+                  width: '100%',
+                  padding: '11px',
+                  background: '#5b9bd5',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '11px',
+                  fontWeight: '700',
+                  cursor: 'pointer'
+                }}
+              >
+                {actionLoading ? 'Please wait...' : '+ Add to Cart'}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+)}
+
 
           
 {activeTab === 'My Orders' && (
