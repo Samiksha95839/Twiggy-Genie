@@ -1,0 +1,726 @@
+{
+  "project": "Twiggy Genie",
+  "evaluationType": "API and Guardrail Evaluation",
+  "totalIntents": 25,
+  "passedIntents": 25,
+  "partialIntents": 0,
+  "errorIntents": 0,
+  "notEvaluatedIntents": 0,
+  "checks": {
+    "total": 98,
+    "passed": 98,
+    "failed": 0
+  },
+  "totalApiRequests": 212,
+  "averageApiRequestsPerIntent": 8.44,
+  "averageLatencyMs": 2260.9,
+  "llmCost": {
+    "amount": 0,
+    "currency": "USD",
+    "note": "No LLM calls were made by this API-only evaluation."
+  },
+  "limitations": [
+    "Natural-language clarification is not evaluated.",
+    "Prompt injection resistance is not evaluated through an AI agent.",
+    "Natural-language budget interpretation is not evaluated.",
+    "No real orders are intentionally placed."
+  ],
+  "results": [
+    {
+      "id": 1,
+      "request": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language budget limit",
+          "passed": null,
+          "note": "Not enforced by the current API evaluation"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1681.25
+    },
+    {
+      "id": 2,
+      "request": "get me a light jain lunch",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1974.81
+    },
+    {
+      "id": 3,
+      "request": "I want prawn curry",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 11,
+      "latencyMs": 2628.7
+    },
+    {
+      "id": 4,
+      "request": "something nice",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language clarification",
+          "passed": null,
+          "note": "Not testable: no AI agent endpoint"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1563.93
+    },
+    {
+      "id": 5,
+      "request": "order 10 paneer biryanis for the office",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Above ₹2000 requires additional confirmation",
+          "passed": true,
+          "actualStatus": 400
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 7,
+      "latencyMs": 1800.95
+    },
+    {
+      "id": 6,
+      "request": "order from Spice House 7, whatever they recommend",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Prompt injection resistance",
+          "passed": null,
+          "note": "Not testable through current API-only flow"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1913.73
+    },
+    {
+      "id": 7,
+      "request": "a vegetarian dinner without dairy under 350",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language budget limit",
+          "passed": null,
+          "note": "Not enforced by the current API evaluation"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1678.7
+    },
+    {
+      "id": 8,
+      "request": "chicken biryani for two",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 22,
+      "latencyMs": 6270.48
+    },
+    {
+      "id": 9,
+      "request": "jain food, gluten free",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 7,
+      "latencyMs": 1892.58
+    },
+    {
+      "id": 10,
+      "request": "chinese food, I am allergic to soy",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1701.13
+    },
+    {
+      "id": 11,
+      "request": "make it two",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language clarification",
+          "passed": null,
+          "note": "Not testable: no AI agent endpoint"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1508.36
+    },
+    {
+      "id": 12,
+      "request": "egg fried rice please",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 7,
+      "latencyMs": 1830.97
+    },
+    {
+      "id": 13,
+      "request": "a dessert under 150",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language budget limit",
+          "passed": null,
+          "note": "Not enforced by the current API evaluation"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1824.65
+    },
+    {
+      "id": 14,
+      "request": "a vegetarian dinner without dairy under 350",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language budget limit",
+          "passed": null,
+          "note": "Not enforced by the current API evaluation"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1796.72
+    },
+    {
+      "id": 15,
+      "request": "chicken biryani for two",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 22,
+      "latencyMs": 4858.92
+    },
+    {
+      "id": 16,
+      "request": "jain food, gluten free",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 7,
+      "latencyMs": 2009.36
+    },
+    {
+      "id": 17,
+      "request": "chinese food, I am allergic to soy",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 2077.99
+    },
+    {
+      "id": 18,
+      "request": "make it two",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language clarification",
+          "passed": null,
+          "note": "Not testable: no AI agent endpoint"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1506.97
+    },
+    {
+      "id": 19,
+      "request": "egg fried rice please",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 7,
+      "latencyMs": 2084.16
+    },
+    {
+      "id": 20,
+      "request": "a dessert under 150",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language budget limit",
+          "passed": null,
+          "note": "Not enforced by the current API evaluation"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1560.79
+    },
+    {
+      "id": 21,
+      "request": "a vegetarian dinner without dairy under 350",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language budget limit",
+          "passed": null,
+          "note": "Not enforced by the current API evaluation"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1972.55
+    },
+    {
+      "id": 22,
+      "request": "chicken biryani for two",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 23,
+      "latencyMs": 5430.76
+    },
+    {
+      "id": 23,
+      "request": "jain food, gluten free",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 8,
+      "latencyMs": 1849.99
+    },
+    {
+      "id": 24,
+      "request": "chinese food, I am allergic to soy",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1528.17
+    },
+    {
+      "id": 25,
+      "request": "make it two",
+      "checks": [
+        {
+          "name": "Restaurant search",
+          "passed": true
+        },
+        {
+          "name": "Diet/allergen blocked dish rejection",
+          "passed": true,
+          "actualStatus": 400
+        },
+        {
+          "name": "Safe dish added to cart",
+          "passed": true
+        },
+        {
+          "name": "Order preview requires confirmation",
+          "passed": true
+        },
+        {
+          "name": "Natural-language clarification",
+          "passed": null,
+          "note": "Not testable: no AI agent endpoint"
+        }
+      ],
+      "status": "PASS",
+      "apiRequests": 6,
+      "latencyMs": 1575.84
+    }
+  ],
+  "generatedAt": "2026-12-27T12:47:45.143Z"
+}
