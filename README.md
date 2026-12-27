@@ -111,23 +111,46 @@ Keep these names unchanged:
 
 The MCP request helper requires a Bearer token and validates it against the backend user endpoint before forwarding user-scoped operations. `place_order` accepts a confirmation flag and confirmation ID; verify expiry/replay behavior with tests before claiming complete compliance with the challenge.
 
-## Test accounts and test status
+## Test accounts and evaluation status
 
 There are no public demo credentials in this repository. Create a fresh account through the sign-up page for local testing. Do not publish real user credentials or production tokens.
 
-No reproducible 25-intent end-to-end evaluation report is currently documented here. Do not invent success rates, latency, tool-call averages, or cost figures. Add measured results here after running the evaluation script.
+### API and guardrail evaluation
+
+Run the API-level evaluation from the repository root after starting the backend and configuring MongoDB:
+
+```bash
+cd backend
+node scripts/evaluate.js
+```
+
+Latest recorded run (25 intents):
+- Intents passed: **25/25**
+- Checks passed: **98/98**
+- Partial / errors / not evaluated: **0 / 0 / 0**
+- Total API requests: **212**
+- Average latency: **2260.9 ms**
+- LLM cost: **$0.00** (the runner makes no LLM calls)
+
+The machine-readable result is available at [backend/evaluation-report.json](./backend/evaluation-report.json).
+
+**Evaluation scope:** This is an API and guardrail evaluation, not an AI-agent evaluation. Natural-language clarification, prompt-injection resistance through an agent, natural-language budget interpretation, tool-call averages for an agent, and LLM cost are not evaluated. The runner intentionally does not place real orders.
 
 ## Feature status against the challenge
 
-| Requirement | Status based on current repository review |
+| Requirement | Current implementation / status |
 |---|---|
-| M1 Auth/profile and user-scoped data | Core auth/profile/cart/order paths exist; verify all ownership and profile constraints with tests |
-| M2 Commerce filters, ETA, lifecycle simulator, closed-store enforcement | Partial / not fully verified |
-| M3 MCP typed tools and per-user Bearer auth | Tools and Zod input schemas exist; real-client and full confirmation-flow tests still required |
-| M4 Natural-language multi-turn Genie agent | Not verified as implemented |
-| M5 Allergen/diet/budget/injection guardrails in code | Not fully verified; add adversarial tests before claiming |
-| M6 25-intent evaluation suite and metrics | Not documented / pending |
-| G1–G3 and bonus features | Not claimed unless separately implemented and demonstrated |
+| M1 Auth and profile | Registration/login, JWT profile endpoints, and user-scoped cart/order queries are present; full acceptance testing still recommended. |
+| M2 Commerce API | Restaurant search supports city, cuisine, vegetarian, rating and max-price filters; menus, carts, preview/place, tracking and cancellation exist. Distance-based delivery ETA and an automatic order lifecycle simulator are not implemented/verified. |
+| M3 MCP server | Typed Zod tools and per-user Bearer-token validation are present. A real MCP-client walkthrough and end-to-end confirmation test remain to be demonstrated. |
+| M4 Genie agent | A full LLM-powered natural-language ordering agent with multi-turn edits and clarification is not implemented. The current chat is a basic search helper. |
+| M5 Guardrails | Diet/allergen checks, closed-restaurant checks, preview confirmation expiry, and extra confirmation above ₹2,000 are implemented in API paths. Prompt-injection protection in an AI agent is not implemented/verified. |
+| M6 Evaluation | API-level runner and report cover 25 intents and 98 checks. This does not satisfy natural-language AI-agent evaluation. |
+| G1 Streaming / tool trace | Not verified. |
+| G2 Preference memory | Not verified. |
+| G3 Live order tracking | User-scoped order status endpoint exists; live/simulated status progression is not implemented/verified. |
+
+Do not describe unimplemented or unverified items as complete. Update this table only after reproducible implementation and testing.
 
 ## AI usage log
 
